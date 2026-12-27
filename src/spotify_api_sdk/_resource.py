@@ -13,6 +13,9 @@ from .types import Headers, QueryValue
 # JSON body fields that carry a single Spotify id (e.g. POST /tracking/track).
 _ID_BODY_FIELDS = frozenset({"spotifyId"})
 
+# Endpoints that only answer a direct key: RapidAPI does not have them.
+_DIRECT_ONLY = frozenset({"account.usage"})
+
 
 @dataclass(frozen=True)
 class Endpoint:
@@ -31,6 +34,12 @@ class Resource:
         self._client = client
 
     def _invoke(self, endpoint: Endpoint, values: Mapping[str, Any]) -> Any:
+        if endpoint.key in _DIRECT_ONLY and self._client.config.provider == "rapidapi":
+            raise ValidationError(
+                f"{endpoint.key} needs a direct key and provider='proxy'. "
+                "RapidAPI shows the usage of its keys.",
+                code="CONFIG",
+            )
         path = endpoint.path
         for python_name, wire_name in endpoint.path_fields:
             value = values.get(python_name)

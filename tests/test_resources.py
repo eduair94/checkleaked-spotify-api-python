@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from spotify_api_sdk import SpotifyApiClient
+import pytest
+
+from spotify_api_sdk import SpotifyApiClient, ValidationError
 from spotify_api_sdk.resources import (
     ENDPOINT_COUNT,
     NAMESPACE_COUNT,
@@ -153,3 +155,14 @@ def test_wire_query_named_query_does_not_conflict_with_extra_query() -> None:
     assert session.calls[0]["url"].endswith(
         "/partner/concert-locations?limit=5&query=Montevideo"
     )
+
+
+def test_usage_is_only_sent_with_a_direct_key() -> None:
+    client, session = sdk()
+    with pytest.raises(ValidationError, match="direct key"):
+        client.account.usage()
+    assert session.calls == []
+
+    direct = SpotifyApiClient("key", provider="proxy", base_url="https://direct.test", session=session)
+    direct.account.usage(days=7)
+    assert session.calls[0]["url"] == "https://direct.test/usage?days=7"
