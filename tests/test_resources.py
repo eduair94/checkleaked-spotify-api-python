@@ -15,11 +15,11 @@ def sdk() -> tuple[SpotifyApiClient, FakeSession]:
     return SpotifyApiClient("key", session=session), session
 
 
-def test_exposes_all_23_namespaces_and_108_methods() -> None:
+def test_exposes_all_25_namespaces_and_117_methods() -> None:
     client, _ = sdk()
-    assert NAMESPACE_COUNT == 23
-    assert ENDPOINT_COUNT == 108
-    assert len(RESOURCE_CLASSES) == 23
+    assert NAMESPACE_COUNT == 25
+    assert ENDPOINT_COUNT == 117
+    assert len(RESOURCE_CLASSES) == 25
     for namespace in RESOURCE_CLASSES:
         assert getattr(client, namespace) is not None
 

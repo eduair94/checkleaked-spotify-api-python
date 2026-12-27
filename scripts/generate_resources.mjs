@@ -293,8 +293,9 @@ const resources = fs.readdirSync(resourcesDir)
 const methods = resources.flatMap((resource) => resource.methods);
 // 2.0.0: the operator-only cache/credentials namespaces and health admin methods are gone;
 // health.status, tracks.getById and tracks.counts are new. 2.1.0: tracks.insights, artists.insights.
-const EXPECTED_NAMESPACES = 23;
-const EXPECTED_METHODS = 108;
+// 2.2.0: account, history, downloads.catalog and downloads.catalogStats.
+const EXPECTED_NAMESPACES = 25;
+const EXPECTED_METHODS = 117;
 if (resources.length !== EXPECTED_NAMESPACES || methods.length !== EXPECTED_METHODS) {
   throw new Error(
     `Expected ${EXPECTED_NAMESPACES} namespaces / ${EXPECTED_METHODS} methods, `

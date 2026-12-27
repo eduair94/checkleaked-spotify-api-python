@@ -10,8 +10,17 @@ from typing import Any, Dict, Mapping, Optional, Sequence, Type
 from ._resource import Endpoint, Resource
 from .types import Headers, IdList, QueryParams
 
-ENDPOINT_COUNT = 108
-NAMESPACE_COUNT = 23
+ENDPOINT_COUNT = 117
+NAMESPACE_COUNT = 25
+
+_ACCOUNT_USAGE = Endpoint(
+    key="account.usage",
+    method="GET",
+    path="/usage",
+    path_fields=(),
+    query_fields=(("days", "days"),),
+    body_fields=(),
+)
 
 _AI_HEALTH = Endpoint(
     key="ai.health",
@@ -517,6 +526,24 @@ _DOWNLOADS_SOUNDCLOUD = Endpoint(
     body_fields=(),
 )
 
+_DOWNLOADS_CATALOG = Endpoint(
+    key="downloads.catalog",
+    method="GET",
+    path="/download_catalog",
+    path_fields=(),
+    query_fields=(("provider", "provider"), ("media_type", "media_type"), ("quality", "quality"), ("ext", "ext"), ("ids", "ids"), ("spotify_ids", "spotify_ids"), ("isrc", "isrc"), ("linked", "linked"), ("since", "since"), ("until", "until"), ("min_size", "min_size"), ("max_size", "max_size"), ("min_duration", "min_duration"), ("max_duration", "max_duration"), ("order", "order"), ("limit", "limit"), ("cursor", "cursor")),
+    body_fields=(),
+)
+
+_DOWNLOADS_CATALOG_STATS = Endpoint(
+    key="downloads.catalogStats",
+    method="GET",
+    path="/download_catalog/stats",
+    path_fields=(),
+    query_fields=(),
+    body_fields=(),
+)
+
 _EPISODES_GET = Endpoint(
     key="episodes.get",
     method="GET",
@@ -584,6 +611,60 @@ _HEALTH_CLUSTER_STRICT = Endpoint(
     key="health.clusterStrict",
     method="GET",
     path="/health/cluster/strict",
+    path_fields=(),
+    query_fields=(),
+    body_fields=(),
+)
+
+_HISTORY_TRACK = Endpoint(
+    key="history.track",
+    method="GET",
+    path="/history/track",
+    path_fields=(),
+    query_fields=(("id", "id"), ("ids", "ids"), ("from_", "from"), ("to", "to")),
+    body_fields=(),
+)
+
+_HISTORY_ARTIST = Endpoint(
+    key="history.artist",
+    method="GET",
+    path="/history/artist",
+    path_fields=(),
+    query_fields=(("id", "id"), ("ids", "ids"), ("from_", "from"), ("to", "to")),
+    body_fields=(),
+)
+
+_HISTORY_WATCHLIST = Endpoint(
+    key="history.watchlist",
+    method="GET",
+    path="/history/watchlist",
+    path_fields=(),
+    query_fields=(),
+    body_fields=(),
+)
+
+_HISTORY_WATCH = Endpoint(
+    key="history.watch",
+    method="POST",
+    path="/history/watch",
+    path_fields=(),
+    query_fields=(("type", "type"), ("id", "id")),
+    body_fields=(),
+)
+
+_HISTORY_UNWATCH = Endpoint(
+    key="history.unwatch",
+    method="DELETE",
+    path="/history/watch",
+    path_fields=(),
+    query_fields=(("type", "type"), ("id", "id")),
+    body_fields=(),
+)
+
+_HISTORY_STATUS = Endpoint(
+    key="history.status",
+    method="GET",
+    path="/history/status",
     path_fields=(),
     query_fields=(),
     body_fields=(),
@@ -984,6 +1065,22 @@ _WEBHOOKS_DELIVERIES = Endpoint(
     query_fields=(("limit", "limit"),),
     body_fields=(),
 )
+
+class AccountResource(Resource):
+    """account endpoints."""
+
+    def usage(
+        self,
+        *,
+        days: Optional[int] = None,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """GET /usage."""
+        return self._invoke(_ACCOUNT_USAGE, locals())
+
 
 class AiResource(Resource):
     """ai endpoints."""
@@ -1837,6 +1934,47 @@ class DownloadsResource(Resource):
         """GET /download_track_sc."""
         return self._invoke(_DOWNLOADS_SOUNDCLOUD, locals())
 
+    def catalog(
+        self,
+        *,
+        provider: Optional[str] = None,
+        media_type: Optional[str] = None,
+        quality: Optional[str] = None,
+        ext: Optional[str] = None,
+        ids: Optional[IdList] = None,
+        spotify_ids: Optional[IdList] = None,
+        isrc: Optional[str] = None,
+        linked: Optional[bool] = None,
+        since: Optional[str] = None,
+        until: Optional[str] = None,
+        min_size: Optional[int] = None,
+        max_size: Optional[int] = None,
+        min_duration: Optional[float] = None,
+        max_duration: Optional[float] = None,
+        order: Optional[str] = None,
+        limit: Optional[int] = None,
+        cursor: Optional[str] = None,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """GET /download_catalog."""
+        return self._invoke(_DOWNLOADS_CATALOG, locals())
+
+    def catalog_stats(
+        self,
+        *,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """GET /download_catalog/stats."""
+        return self._invoke(_DOWNLOADS_CATALOG_STATS, locals())
+
+    catalogStats = catalog_stats
+
 
 class EpisodesResource(Resource):
     """episodes endpoints."""
@@ -1940,6 +2078,89 @@ class HealthResource(Resource):
         return self._invoke(_HEALTH_CLUSTER_STRICT, locals())
 
     clusterStrict = cluster_strict
+
+
+class HistoryResource(Resource):
+    """history endpoints."""
+
+    def track(
+        self,
+        *,
+        id: Optional[str] = None,
+        ids: Optional[IdList] = None,
+        from_: Optional[str] = None,
+        to: Optional[str] = None,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """GET /history/track."""
+        return self._invoke(_HISTORY_TRACK, locals())
+
+    def artist(
+        self,
+        *,
+        id: Optional[str] = None,
+        ids: Optional[IdList] = None,
+        from_: Optional[str] = None,
+        to: Optional[str] = None,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """GET /history/artist."""
+        return self._invoke(_HISTORY_ARTIST, locals())
+
+    def watchlist(
+        self,
+        *,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """GET /history/watchlist."""
+        return self._invoke(_HISTORY_WATCHLIST, locals())
+
+    def watch(
+        self,
+        type: str,
+        id: str,
+        *,
+        extra_query: Optional[QueryParams] = None,
+        body: Optional[Mapping[str, Any]] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """POST /history/watch."""
+        return self._invoke(_HISTORY_WATCH, locals())
+
+    def unwatch(
+        self,
+        type: str,
+        id: str,
+        *,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """DELETE /history/watch."""
+        return self._invoke(_HISTORY_UNWATCH, locals())
+
+    def status(
+        self,
+        *,
+        extra_query: Optional[QueryParams] = None,
+        request_timeout: Optional[float] = None,
+        request_retries: Optional[int] = None,
+        request_headers: Optional[Headers] = None,
+    ) -> Any:
+        """GET /history/status."""
+        return self._invoke(_HISTORY_STATUS, locals())
 
 
 class LookupsResource(Resource):
@@ -2614,6 +2835,7 @@ class WebhooksResource(Resource):
 class ClientResources:
     """Static namespace annotations for :class:`SpotifyApiClient`."""
 
+    account: AccountResource
     ai: AiResource
     albums: AlbumsResource
     analysis: AnalysisResource
@@ -2626,6 +2848,7 @@ class ClientResources:
     downloads: DownloadsResource
     episodes: EpisodesResource
     health: HealthResource
+    history: HistoryResource
     lookups: LookupsResource
     markets: MarketsResource
     partner: PartnerResource
@@ -2640,6 +2863,7 @@ class ClientResources:
 
 
 RESOURCE_CLASSES: Dict[str, Type[Resource]] = {
+    "account": AccountResource,
     "ai": AiResource,
     "albums": AlbumsResource,
     "analysis": AnalysisResource,
@@ -2652,6 +2876,7 @@ RESOURCE_CLASSES: Dict[str, Type[Resource]] = {
     "downloads": DownloadsResource,
     "episodes": EpisodesResource,
     "health": HealthResource,
+    "history": HistoryResource,
     "lookups": LookupsResource,
     "markets": MarketsResource,
     "partner": PartnerResource,

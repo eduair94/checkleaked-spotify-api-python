@@ -18,7 +18,7 @@ from .types import Headers
 
 
 class SpotifyApiClient(ClientResources, SpotifyHttpClient):
-    """Client exposing all 23 typed Spotify Data API namespaces."""
+    """Client exposing all 25 typed Spotify Data API namespaces."""
 
     def __init__(
         self,

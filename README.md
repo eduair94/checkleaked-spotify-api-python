@@ -5,8 +5,8 @@
 [![CI](https://github.com/eduair94/checkleaked-spotify-api-python/actions/workflows/ci.yml/badge.svg)](https://github.com/eduair94/checkleaked-spotify-api-python/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/pypi/l/checkleaked-spotify-api.svg)](./LICENSE)
 
-Typed Python SDK for the **Spotify Data API**, covering the same 108 methods
-and 23 namespaces as
+Typed Python SDK for the **Spotify Data API**, covering the same 117 methods
+and 25 namespaces as
 [`@checkleaked/spotify-api`](https://www.npmjs.com/package/@checkleaked/spotify-api).
 It works with both the
 [RapidAPI spotify81 API](https://rapidapi.com/airaudoeduardo/api/spotify81)
@@ -27,7 +27,7 @@ This is a data API client. It does not require Spotify OAuth credentials.
 [Spotify Web API alternative](https://spotify.checkleaked.cc/spotify-web-api-alternative)
 
 **Use it from an AI assistant:** the [Spotify Data MCP server](https://github.com/eduair94/spotify-data-mcp)
-puts play counts, monthly listeners, charts and catalog lookups into Claude, Cursor and VS Code.
+puts play counts, monthly listeners, charts and catalog lookups into Claude, Cursor and VS Code: `uvx checkleaked-spotify-mcp`.
 
 ## Install
 
@@ -70,6 +70,29 @@ status = spotify.status()  # per-endpoint-family service status
 Methods return the API's payload. Endpoints that wrap it in
 `{success, data, metadata}` are unwrapped to `data`; use
 `client.request_raw(...)` when you need the complete envelope.
+
+## Balance and usage of your key
+
+```python
+spotify = SpotifyApiClient("your-key", provider="proxy")
+usage = spotify.account.usage(days=30)  # 7, 30 or 90
+print(usage["requests"]["left"], usage["forecast"], usage["usage"])
+```
+
+It is free, and it also answers for a key that ended or is used up. It needs a
+direct key; a RapidAPI key has its usage on the RapidAPI dashboard.
+
+## MCP server
+
+One command puts the API into Claude, Cursor, VS Code or any app that speaks the
+Model Context Protocol:
+
+```bash
+claude mcp add spotify --env SPOTIFY_API_KEY=your-key -- uvx checkleaked-spotify-mcp
+```
+
+With Node.js: `npx -y @checkleaked/spotify-api mcp`. More in
+[Spotify Data MCP](https://github.com/eduair94/spotify-data-mcp).
 
 ## Play counts
 

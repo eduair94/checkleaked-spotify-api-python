@@ -3,6 +3,10 @@
 Generated from the canonical TypeScript SDK and OpenAPI contract.
 Pythonic `snake_case` methods also expose their npm-compatible `camelCase` aliases.
 
+## `account`
+
+- `usage(days=None)` — GET `/usage`
+
 ## `ai`
 
 - `health(query=None)` — GET `/ai/health`
@@ -88,6 +92,8 @@ Pythonic `snake_case` methods also expose their npm-compatible `camelCase` alias
 
 - `track(q, q_youtube=None, only_links=None, bypass_spotify=None, download_full_video=None, quality=None, extra_urls=None)` — GET `/download_track`
 - `soundcloud(q, only_links=None)` — GET `/download_track_sc`
+- `catalog(provider=None, media_type=None, quality=None, ext=None, ids=None, spotify_ids=None, isrc=None, linked=None, since=None, until=None, min_size=None, max_size=None, min_duration=None, max_duration=None, order=None, limit=None, cursor=None)` — GET `/download_catalog`
+- `catalog_stats()` (alias: `catalogStats`) — GET `/download_catalog/stats`
 
 ## `episodes`
 
@@ -102,6 +108,15 @@ Pythonic `snake_case` methods also expose their npm-compatible `camelCase` alias
 - `instance(query=None)` — GET `/health/instance`
 - `cluster(query=None)` — GET `/health/cluster`
 - `cluster_strict(query=None)` (alias: `clusterStrict`) — GET `/health/cluster/strict`
+
+## `history`
+
+- `track(id=None, ids=None, from_=None, to=None)` — GET `/history/track`
+- `artist(id=None, ids=None, from_=None, to=None)` — GET `/history/artist`
+- `watchlist()` — GET `/history/watchlist`
+- `watch(type, id)` — POST `/history/watch`
+- `unwatch(type, id)` — DELETE `/history/watch`
+- `status()` — GET `/history/status`
 
 ## `lookups`
 

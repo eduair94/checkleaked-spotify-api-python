@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.2.0 - 2026-12-27
+
+Matches `@checkleaked/spotify-api` 2.2.0.
+
+### Added
+
+- `account.usage(days=...)` (`GET /usage`): requests left, when the key ends,
+  how long the balance lasts and the use per day and endpoint. It is free.
+  Direct keys only (`provider="proxy"`).
+- `history`: `track` and `artist` (daily play counts, streams, monthly
+  listeners, followers and world rank), `watchlist`, `watch`, `unwatch` and
+  `status` (`/history/*`).
+- `downloads.catalog()` and `downloads.catalog_stats()`
+  (`GET /download_catalog`, `/download_catalog/stats`).
+
 ## 2.1.1 - 2026-11-01
 
 Documentation only: the README links the Spotify Data MCP server.
